@@ -1,23 +1,32 @@
 use std::{io::Result, time::Duration};
 
 use crossterm::event::{self, Event, KeyCode};
-use ratatui::{DefaultTerminal, Frame, style::Color, widgets::{Block, canvas::{Canvas }}};
+use ratatui::{
+    DefaultTerminal, Frame,
+    style::Color,
+    widgets::{Block, canvas::Canvas},
+};
 
 use crate::{actor::CircleState, ctx};
 
 pub fn run(mut terminal: DefaultTerminal) -> Result<()> {
-    let mut stateful_circle = CircleState {x: 0.0, y: 0.0, v_x: 1.0, v_y: 1.0, size: 25.0};
+    let mut stateful_circle = CircleState {
+        x: 0.0,
+        y: 0.0,
+        v_x: 1.0,
+        v_y: 1.0,
+        size: 25.0,
+    };
 
     loop {
-        terminal.draw(|frame|
-        render(frame, &mut stateful_circle))?;
+        terminal.draw(|frame| render(frame, &mut stateful_circle))?;
         if event::poll(Duration::from_millis(16))? {
-        if let Event::Key(key) = event::read()? {
-            if key.code == KeyCode::Char('q') {
-                break Ok(());
+            if let Event::Key(key) = event::read()? {
+                if key.code == KeyCode::Char('q') {
+                    break Ok(());
+                }
             }
         }
-    }
     }
 }
 
@@ -36,7 +45,7 @@ pub fn render(frame: &mut Frame, stateful_circle: &mut CircleState) {
         .x_bounds([-x_range, x_range])
         .y_bounds([-y_range, y_range])
         .paint(|c| {
-           ctx::draw(c, stateful_circle);
+            ctx::draw(c, stateful_circle);
         });
 
     frame.render_widget(canvas, area);

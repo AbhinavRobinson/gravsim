@@ -1,4 +1,8 @@
-use ratatui::{Frame, style::Color, widgets::canvas::{Circle, Context}};
+use ratatui::{
+    Frame,
+    style::Color,
+    widgets::canvas::{Circle, Context},
+};
 
 pub struct CircleState {
     pub x: f64,
@@ -10,7 +14,7 @@ pub struct CircleState {
 
 impl CircleState {
     pub fn draw(&self, ctx: &mut Context<'_>) {
-        ctx.draw(&Circle{
+        ctx.draw(&Circle {
             x: self.x,
             y: self.y,
             radius: self.size,
@@ -31,7 +35,7 @@ impl CircleState {
         }
         if self.y + self.size < y_range && self.y - self.size > -y_range {
             self.y -= self.v_y;
-        }else {
+        } else {
             self.v_y *= -1.0;
             self.y -= self.v_y;
         }
