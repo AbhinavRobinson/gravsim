@@ -13,9 +13,9 @@ pub fn run(mut terminal: DefaultTerminal) -> Result<()> {
     let mut stateful_circle = CircleState {
         x: 0.0,
         y: 0.0,
-        v_x: 1.0,
-        v_y: 1.0,
-        size: 25.0,
+        v_x: 2.0,
+        v_y: 2.0,
+        size: 2.0,
     };
 
     loop {
