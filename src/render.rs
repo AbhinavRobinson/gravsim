@@ -39,7 +39,7 @@ pub fn render(frame: &mut Frame, stateful_circle: &mut CircleState) {
     stateful_circle.action(frame);
 
     let canvas = Canvas::default()
-        .block(Block::bordered().title("Like a Radar!"))
+        .block(Block::bordered().title("DVD!"))
         .background_color(Color::Rgb(0, 15, 0))
         .marker(ratatui::symbols::Marker::Sextant)
         .x_bounds([-x_range, x_range])

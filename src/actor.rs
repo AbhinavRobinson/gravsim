@@ -18,7 +18,7 @@ impl CircleState {
             x: self.x,
             y: self.y,
             radius: self.size,
-            color: Color::Rgb(0, 255, 0),
+            color: Color::Rgb(25, 200, 75),
         });
     }
     pub fn action(&mut self, frame: &Frame) {
