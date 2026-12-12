@@ -9,6 +9,15 @@ use ratatui::{
 
 use crate::{actor::CircleState, ctx};
 
+pub fn get_aspect_ratio(frame: &Frame) -> (f64, f64) {
+    let area = frame.area();
+    let aspect_ratio = area.width as f64 / (area.height as f64 * 2.0);
+    let y_range = 100.0;
+    let x_range = y_range * aspect_ratio;
+
+    (x_range, y_range)
+}
+
 pub fn run(mut terminal: DefaultTerminal) -> Result<()> {
     let mut stateful_circle = CircleState {
         x: 0.0,
@@ -32,9 +41,7 @@ pub fn run(mut terminal: DefaultTerminal) -> Result<()> {
 
 pub fn render(frame: &mut Frame, stateful_circle: &mut CircleState) {
     let area = frame.area();
-    let aspect_ratio = area.width as f64 / (area.height as f64 * 2.0);
-    let y_range = 100.0;
-    let x_range = y_range * aspect_ratio;
+    let (x_range, y_range) = get_aspect_ratio(frame);
 
     stateful_circle.action(frame);
 

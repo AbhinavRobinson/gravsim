@@ -4,6 +4,8 @@ use ratatui::{
     widgets::canvas::{Circle, Context},
 };
 
+use crate::render::get_aspect_ratio;
+
 pub struct CircleState {
     pub x: f64,
     pub y: f64,
@@ -22,10 +24,7 @@ impl CircleState {
         });
     }
     pub fn action(&mut self, frame: &Frame) {
-        let area = frame.area();
-        let aspect_ratio = area.width as f64 / (area.height as f64 * 2.0);
-        let y_range = 100.0;
-        let x_range = y_range * aspect_ratio;
+        let (x_range, y_range) = get_aspect_ratio(frame);
 
         if self.x + self.size < x_range && self.x - self.size > -x_range {
             self.x -= self.v_x;
